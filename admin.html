@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Portfolio Admin — Vidit</title>
+<link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./admin.css">
+<script defer src="./config.js"></script><script defer src="./seed-data.js"></script><script defer src="./api.js"></script><script defer src="./admin.js"></script>
+</head>
+<body class="admin-body">
+<header class="site-header"><div class="container header-inner"><a class="brand" href="./index.html"><span class="brand-mark">V<span>.</span></span><span>Portfolio admin</span></a><div class="header-actions"><a href="./index.html" class="button secondary" target="_blank" rel="noopener noreferrer">View site ↗</a><button type="button" id="admin-theme" class="icon-btn" aria-label="Switch theme">☾</button><button type="button" id="logout-btn" class="button secondary hidden">Sign out</button></div></div></header>
+<main class="container admin-main">
+  <section id="setup-panel" class="login-card hidden"><div class="login-icon">⌘</div><h1>Connect your portfolio</h1><p>Configure your free Supabase project to enable private sign-in and publishing.</p><ol><li>Create the Supabase database and run the included SQL file.</li><li>Create your admin account and authorize it using the setup guide.</li><li>Enter the project URL and publishable key in <code>config.js</code>.</li></ol><p class="admin-notice">The public portfolio is ready to preview. This dashboard never simulates a secure login without a configured database.</p><a href="./index.html" class="button primary">Preview portfolio ↗</a></section>
+  <section id="login-panel" class="login-card hidden"><div class="login-icon">⌘</div><h1>Welcome back.</h1><p>Sign in to manage your public portfolio.</p><form id="login-form"><label for="login-email">Email address</label><input type="email" id="login-email" required autocomplete="username" placeholder="you@example.com"><label for="login-password">Password</label><input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter your password"><button class="button primary wide" id="login-btn" type="submit">Sign in securely ↗</button><div id="login-status" class="admin-notice hidden" role="alert"></div></form><small>Only explicitly authorized accounts can publish changes.</small></section>
+  <section id="dashboard" class="hidden">
+    <div class="dashboard-heading"><div><span class="eyebrow">PORTFOLIO MANAGER</span><h1>Make it yours.</h1><p>Edit your content, publish when you're ready.</p></div><div class="dashboard-actions"><span class="save-indicator" id="save-indicator">Loading…</span><button class="button primary" id="publish-btn" type="button">Publish changes ↗</button></div></div>
+    <div id="dashboard-notice" class="admin-notice hidden" role="status"></div>
+    <div class="dashboard-grid">
+      <aside class="admin-sidebar"><nav id="admin-nav" aria-label="Editor sections"></nav><div class="admin-tools"><button id="reload-btn" type="button" class="button secondary">Reload published data</button><button id="export-btn" type="button" class="button secondary">Export backup JSON ↓</button><label for="import-file" class="button secondary">Import backup JSON ↑</label><input type="file" id="import-file" accept="application/json,.json" class="visually-hidden"></div><p>Public changes appear after publishing. Hidden projects are not included in public content.</p></aside>
+      <div class="editor-area">
+        <div class="editor-heading"><div><h2 id="section-title">Profile</h2><p id="section-note"></p></div><button type="button" class="button primary hidden" id="add-btn">+ Add</button></div>
+        <div id="editor-content"></div>
+      </div>
+    </div>
+  </section>
+  <div id="auth-loading" class="login-card"><h1>Checking session…</h1><p>Please wait.</p></div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><span>Portfolio content manager</span><a href="./index.html">Return to portfolio ↗</a></div></footer>
+</body>
+</html>

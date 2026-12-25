@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050711">
+  <meta name="description" content="Vidit — Computer Science (AI & ML) student, projects, technical skills, and contact.">
+  <title>Vidit — Computer Science &amp; AI/ML</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./portfolio-v2.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./seed-data.js"></script>
+  <script defer src="./api.js"></script>
+  <script defer src="./avatar.js"></script>
+  <script defer src="./portfolio.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#home" class="brand" aria-label="Home"><span class="brand-mark">V<span>.</span></span><span id="brand-name">Vidit</span></a>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link is-active">Home</a><a href="#about" class="nav-link">About</a><a href="#projects" class="nav-link">Projects</a><a href="#skills" class="nav-link">Skills</a><a href="#education" class="nav-link">Education</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">☾</span></button>
+      <a href="#contact" class="button primary header-contact">Let's connect <span aria-hidden="true">↗</span></a>
+      <button id="menu-toggle" type="button" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">☰</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section id="home" class="hero container">
+    <div class="hero-copy">
+      <p class="availability" id="availability"><span class="status-dot"></span><span id="availability-text">Open to internship opportunities</span></p>
+      <h1><span class="greeting">Hi, I’m</span><span id="hero-name">Vidit</span><span class="name-dot">.</span></h1>
+      <h2 id="hero-title">Computer Science (AI &amp; ML) Student</h2>
+      <p id="hero-intro" class="hero-intro">I build practical software and explore how intelligent systems can solve real-world problems.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="button primary">Explore my work <span aria-hidden="true">↗</span></a>
+        <a id="resume-link" class="button secondary hidden" href="#" download>Download resume <span aria-hidden="true">↓</span></a>
+        <button id="resume-unavailable" class="button secondary" type="button">Resume <span aria-hidden="true">↓</span></button>
+      </div>
+      <div class="hero-socials" id="hero-socials" aria-label="Social links"></div>
+    </div>
+    <div class="universe">
+      <div class="universe-top">
+        <h2>Project universe</h2>
+        <button id="avatar-reset" class="small-action" type="button" aria-label="Reset orbital view">↺ Reset view</button>
+      </div>
+      <div class="avatar-panel">
+        <canvas id="developer-avatar" tabindex="0" role="img" aria-label="Interactive 3D planetary system. Drag or use arrow keys to rotate. Select a project using the buttons below.">Interactive project universe.</canvas>
+        <p id="avatar-fallback" class="avatar-fallback hidden">Select a project below to explore it.</p>
+        <div class="universe-hint">Drag to orbit · Select a planet</div>
+      </div>
+      <div id="universe-controls" class="universe-controls" role="group" aria-label="Select a project"></div>
+      <div id="universe-project" class="universe-project" aria-live="polite"></div>
+    </div>
+  </section>
+  <div class="container metrics" id="metrics" aria-label="Portfolio at a glance"></div>
+  <section id="projects" class="section section-wash">
+    <div class="container">
+      <div class="section-head"><div><h2>Explore my projects</h2><p>Explore the applications, engineering challenges and experiments I’ve built.</p></div><a class="text-link" id="all-github" href="https://github.com/yadavvidit77" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a></div>
+      <div class="project-toolbar"><div id="project-filters" class="filters" role="group" aria-label="Filter projects"></div><label class="search-field"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search projects" aria-label="Search projects"></label></div>
+      <div id="project-grid" class="project-grid"></div>
+      <p id="project-empty" class="empty-message hidden">No matching projects. Try a different search or filter.</p>
+    </div>
+  </section>
+  <section id="about" class="section container about-section">
+    <div class="section-head"><div><h2>About me</h2></div></div>
+    <div class="about-content">
+      <p id="about-text"></p>
+      <div class="about-note"><span class="note-icon" aria-hidden="true">↗</span><div><strong>Focus</strong><p id="focus-text">Artificial intelligence · Software development · Problem solving</p></div></div>
+    </div>
+  </section>
+  <section id="skills" class="section container">
+    <div class="section-head"><div><h2>Technical skills</h2><p>My current toolkit and the technologies I’m working toward.</p></div></div>
+    <div class="skills-layout">
+      <div id="skill-groups" class="skill-groups"></div>
+      <div class="learning-panel" id="learning-panel"><div class="learning-head"><div><span class="eyebrow">CURRENTLY LEARNING</span><h3>AI engineering roadmap</h3></div><span class="roadmap-progress" id="roadmap-progress"></span></div><div id="roadmap-list" class="roadmap-list"></div></div>
+    </div>
+  </section>
+  <section id="certifications" class="section section-wash">
+    <div class="container">
+      <div class="section-head"><div><h2>Certifications</h2><p>Selected course completions and technical credentials.</p></div></div>
+      <div id="cert-grid" class="cert-grid"></div>
+      <button id="cert-more" class="button secondary cert-more hidden" type="button">Show all certifications <span aria-hidden="true">↓</span></button>
+    </div>
+  </section>
+  <section id="education" class="section container">
+    <div class="section-head"><div><h2>Academic journey</h2></div></div>
+    <div id="education-list" class="education-list"></div>
+  </section>
+  <section id="experience" class="section container hidden"><div class="section-head"><div><h2>Professional journey</h2></div></div><div id="experience-list" class="education-list"></div></section>
+  <section id="contact" class="container contact-section">
+    <div class="contact-panel"><div><h2 id="contact-headline">Let's build something meaningful.</h2><p id="contact-intro">Open to technical internships, collaborative projects and conversations about technology.</p></div><div id="contact-links" class="contact-links"></div></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><span>© <span id="year"></span> <span id="footer-name">Vidit</span></span><a href="#home" class="text-link">Back to top ↑</a><a href="./admin.html" class="admin-link">Admin</a></div></footer>
+<div id="public-notice" class="toast hidden" role="status"></div>
+<dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button id="dialog-close" class="icon-btn" type="button" aria-label="Close project">×</button></div><div id="dialog-body"></div></dialog>
+<noscript><div class="container empty-message">Please enable JavaScript to view this interactive portfolio.</div></noscript>
+</body>
+</html>
